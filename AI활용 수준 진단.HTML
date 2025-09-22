@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 업무 활용도 자가진단 설문</title>
+  <style>
+    :root{
+      --bg:#f8fafc;/* slate-50 */
+      --card:#ffffff;
+      --ink:#0f172a;/* slate-900 */
+      --muted:#475569;/* slate-600 */
+      --brand:#2563eb;/* blue-600 */
+      --ok:#16a34a;/* green-600 */
+      --mid:#ea580c;/* orange-600 */
+      --low:#dc2626;/* red-600 */
+      --border:#e2e8f0;/* slate-200 */
+    }
+    html,body{height:100%;}
+    body{margin:0;font-family: "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--ink); background:linear-gradient(135deg,#f6f8ff 0%, #f8fafc 40%, #eef2ff 100%);}    
+    .container{max-width:980px;margin:40px auto;padding:24px;}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 18px rgba(15,23,42,.06);}
+    header{padding:28px 28px 12px 28px;border-bottom:1px solid var(--border);} 
+    header h1{margin:0;font-size:28px;letter-spacing:-.02em}
+    header p{margin:8px 0 0 0;color:var(--muted)}
+    form{padding:8px 28px 24px 28px}
+    fieldset{border:0;margin:0 0 18px 0;padding:0}
+    legend{font-weight:700;margin:18px 0 10px 0;}
+    .q{padding:16px;border:1px solid var(--border);border-radius:12px;margin:10px 0;background:#fff}
+    .q-title{font-weight:600;margin-bottom:10px}
+    .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+    label.opt{display:flex;gap:8px;align-items:center;border:1px solid var(--border);padding:10px 12px;border-radius:10px;cursor:pointer}
+    input[type="radio"]{accent-color:var(--brand)}
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;border-top:1px dashed var(--border);padding-top:18px}
+    .btn{border:1px solid var(--border);background:var(--brand);color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--ink)}
+    .hint{color:var(--muted);font-size:14px}
+    .meter{margin-top:12px;height:10px;background:#eef2ff;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+    .meter > span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#60a5fa,#22c55e);transition:width .3s ease}
+
+    .result{padding:22px 28px;border-top:1px solid var(--border);display:none}
+    .result h2{margin:0 0 8px 0;font-size:22px}
+    .score{font-weight:800}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;margin-left:6px}
+    .badge.high{background:#ecfdf5;color:var(--ok);border:1px solid #bbf7d0}
+    .badge.mid{background:#fff7ed;color:var(--mid);border:1px solid #fed7aa}
+    .badge.low{background:#fef2f2;color:var(--low);border:1px solid #fecaca}
+    .suggest{margin-top:8px;color:var(--muted)}
+    .footer{padding:18px 28px;color:var(--muted);font-size:14px}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:12px}
+    @media (min-width:860px){.grid-2{grid-template-columns:1fr 1fr}}
+    .pill{display:inline-block;border:1px solid var(--border);padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;background:#fff}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <h1>AI 업무 활용도 자가진단</h1>
+        <p>다음 11문항에 답하면 현재 나의 AI 활용 수준(상·중·하)을 즉시 진단합니다. 응답 척도: 전혀 아니다(0) · 가끔(1) · 자주(2) · 항상(3)</p>
+        <div class="meter" aria-hidden="true"><span id="progress"></span></div>
+      </header>
+
+      <form id="survey">
+        <fieldset>
+          <legend>① 문서 작성·정리</legend>
+          <div class="q" data-q="1">
+            <div class="q-title">1) 보고서나 메일 초안을 작성할 때 AI의 도움을 받아 시간을 절약한다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q1" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q1" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q1" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q1" value="3">항상 (3)</label>
+            </div>
+          </div>
+          <div class="q" data-q="2">
+            <div class="q-title">2) 회의록이나 긴 문서를 요약할 때 AI를 활용한다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q2" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q2" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q2" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q2" value="3">항상 (3)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>② 커뮤니케이션</legend>
+          <div class="q" data-q="3">
+            <div class="q-title">3) 업무용 이메일(국문·영문)을 AI로 초안 작성하거나 톤을 수정해본 경험이 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q3" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q3" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q3" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q3" value="3">항상 (3)</label>
+            </div>
+          </div>
+          <div class="q" data-q="4">
+            <div class="q-title">4) 고객사/동료와의 커뮤니케이션에서 AI가 제안한 표현을 실제로 사용해본 적이 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q4" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q4" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q4" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q4" value="3">항상 (3)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>③ 데이터 처리·분석</legend>
+          <div class="q" data-q="5">
+            <div class="q-title">5) 엑셀·표 데이터를 분석하거나 요약할 때 AI를 활용한다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q5" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q5" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q5" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q5" value="3">항상 (3)</label>
+            </div>
+          </div>
+          <div class="q" data-q="6">
+            <div class="q-title">6) 반복적인 계산식, 매크로, 코드 작업을 AI에게 요청해본 경험이 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q6" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q6" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q6" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q6" value="3">항상 (3)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>④ 기획·아이디어</legend>
+          <div class="q" data-q="7">
+            <div class="q-title">7) 업무 아이디어나 기획안을 구상할 때 AI를 브레인스토밍 파트너로 활용한다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q7" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q7" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q7" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q7" value="3">항상 (3)</label>
+            </div>
+          </div>
+          <div class="q" data-q="8">
+            <div class="q-title">8) 새로운 프로젝트를 준비할 때 AI에게 시장 조사·사례 검색을 요청해본 적이 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q8" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q8" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q8" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q8" value="3">항상 (3)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>⑤ 업무 프로세스 & 효율성</legend>
+          <div class="q" data-q="9">
+            <div class="q-title">9) 반복되는 일상 업무(메일 정리, 문서 형식 변환 등)에 AI를 적용해 실제로 효율성을 높여본 경험이 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q9" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q9" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q9" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q9" value="3">항상 (3)</label>
+            </div>
+          </div>
+          <div class="q" data-q="10">
+            <div class="q-title">10) AI를 활용한 결과물을 검토·수정하여 최종 업무 산출물로 제출한 적이 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q10" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q10" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q10" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q10" value="3">항상 (3)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>⑥ 학습·성장</legend>
+          <div class="q" data-q="11">
+            <div class="q-title">11) AI 기술 발전(새 기능·활용사례 등)을 따라가기 위해 학습·교육·강의를 꾸준히 듣고 있다.</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="q11" value="0" required>전혀 아니다 (0)</label>
+              <label class="opt"><input type="radio" name="q11" value="1">가끔 (1)</label>
+              <label class="opt"><input type="radio" name="q11" value="2">자주 (2)</label>
+              <label class="opt"><input type="radio" name="q11" value="3">항상 (3)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="toolbar">
+          <div>
+            <button type="submit" class="btn" aria-label="진단 결과 보기">진단하기</button>
+            <button type="button" class="btn secondary" id="resetBtn" aria-label="응답 초기화">초기화</button>
+          </div>
+          <div class="hint">총점 범위: 0~33점 · 구분: 하(0~11) / 중(12~23) / 상(24~33)</div>
+        </div>
+      </form>
+
+      <section class="result" id="result" aria-live="polite" aria-atomic="true">
+        <h2>진단 결과</h2>
+        <p>총점: <span class="score" id="score">0</span>점 <span class="badge" id="levelBadge">-</span></p>
+        <div class="suggest" id="suggest"></div>
+        <div class="grid-2" style="margin-top:14px">
+          <div>
+            <strong>즉시 적용 팁</strong>
+            <div id="tips" style="margin-top:6px"></div>
+          </div>
+          <div>
+            <strong>다음 단계 체크리스트</strong>
+            <div id="next" style="margin-top:6px"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span class="pill">버전: 1.0</span>
+        <span class="pill">제작: 내부 워크숍용</span>
+        <span class="pill">문의: HR/교육담당</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('survey');
+      const result = document.getElementById('result');
+      const scoreEl = document.getElementById('score');
+      const levelBadge = document.getElementById('levelBadge');
+      const suggest = document.getElementById('suggest');
+      const tips = document.getElementById('tips');
+      const next = document.getElementById('next');
+      const progress = document.getElementById('progress');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function calcProgress(){
+        const chosen = new Set();
+        [...form.querySelectorAll('input[type="radio"]:checked')].forEach(i=>chosen.add(i.name));
+        const pct = Math.round((chosen.size/11)*100);
+        progress.style.width = pct + '%';
+      }
+
+      form.addEventListener('change', calcProgress);
+
+      resetBtn.addEventListener('click', ()=>{
+        form.reset();
+        progress.style.width = '0%';
+        result.style.display = 'none';
+        levelBadge.textContent='-';
+        levelBadge.className='badge';
+        scoreEl.textContent='0';
+        suggest.textContent='';
+        tips.innerHTML='';
+        next.innerHTML='';
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        let total = 0;
+        for(let i=1;i<=11;i++){
+          const v = form.querySelector(`input[name="q${i}"]:checked`);
+          if(!v){ alert('모든 문항에 응답해주세요.'); return; }
+          total += parseInt(v.value,10);
+        }
+        scoreEl.textContent = total;
+
+        let level = '', cls='';
+        if(total >= 24){ level='상'; cls='high'; }
+        else if(total >= 12){ level='중'; cls='mid'; }
+        else { level='하'; cls='low'; }
+        levelBadge.textContent = level;
+        levelBadge.className = 'badge ' + (cls==='high'?'high':cls==='mid'?'mid':'low');
+
+        // Suggestion text by level
+        const suggMap = {
+          high: '훌륭합니다! AI를 적극적으로 활용하고 있습니다. 다음 단계는 자동화·템플릿화로 팀 차원의 생산성 향상입니다.',
+          mid: '기초 활용은 가능하지만 일관성이 부족합니다. 반복 업무 1~2개에 우선 적용해 “루틴”을 만드세요.',
+          low: '지금이 시작할 때입니다. 문서 요약·메일 초안부터 소규모로 시도해 보세요.'
+        };
+        suggest.textContent = suggMap[cls];
+
+        // Tips list
+        const tipsHTML = {
+          high: [
+            '자주 쓰는 프롬프트를 템플릿으로 표준화',
+            '엑셀·메일·문서 변환 과정을 체크리스트화',
+            '보안 가이드 정리 및 팀 내 공유 세션 운영'
+          ],
+          mid: [
+            '회의록 → 임원 보고용 5줄 요약 루틴 만들기',
+            '반복 메일 문구를 AI로 자동 변환(격식/친근)',
+            '표 붙여넣기 → 상위 3개 추출 정례화'
+          ],
+          low: [
+            '긴 문서 3줄 요약부터 매일 1회 실습',
+            '거래처 공지 메일 초안을 AI로 먼저 작성',
+            '사내 공지문 톤 변환(격식↔친근) 체험'
+          ]
+        };
+        tips.innerHTML = tipsHTML[cls].map(t=>`<div class="pill">${t}</div>`).join('');
+
+        // Next steps list
+        const nextHTML = {
+          high: [
+            '부서별 프롬프트 라이브러리 구축',
+            '엑셀/코파일럿 연계 자동화 PoC 진행',
+            '분기별 AI 신기능 러닝 세션 운영'
+          ],
+          mid: [
+            '업무 1건을 정해 2주간 AI 우선 적용',
+            '나만의 프롬프트 5개 즐겨찾기',
+            '월 1회 사내 AI 러닝 세션 참여'
+          ],
+          low: [
+            '기초 가이드 30분 학습(요약·변환·브레인스토밍)',
+            '실습 3개 과제 달성(요약/메일/표분석)',
+            '멘토와 1:1 피드백 받아보기'
+          ]
+        };
+        next.innerHTML = nextHTML[cls].map(t=>`<div class="pill">${t}</div>`).join('');
+
+        result.style.display = 'block';
+        result.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    })();
+  </script>
+</body>
+</html>
